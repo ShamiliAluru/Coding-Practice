@@ -1,0 +1,13 @@
+ public static int countingValleys(int steps, String path) {
+    int count=0;
+    int altitude=0;
+    for(int i=0;i<steps;i++){
+        if(path.charAt(i)=='U') // upward = altitude+
+        altitude++;
+        else  // downward = alt-
+        altitude--;
+        if(path.charAt(i)=='U' && altitude==0) // upward and sea level = valley   downward and sealevel = mountain
+        count++;
+    }
+return c;
+    }
