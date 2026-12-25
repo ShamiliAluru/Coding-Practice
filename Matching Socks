@@ -1,0 +1,13 @@
+public static int sockMerchant(int n, List<Integer> ar) {
+    HashSet<Integer> set=new HashSet();
+    int count=0;
+    for(int color:ar){
+        if(set.contains(color)){
+            count++;
+            set.remove(color);
+        }else{
+            set.add(color);
+        }
+    }
+    return count;
+    }
