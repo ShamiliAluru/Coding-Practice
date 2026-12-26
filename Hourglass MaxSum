@@ -1,0 +1,19 @@
+public static int hourglassSum(List<List<Integer>> arr) {
+        
+    /*  Approach :
+    1) Check if hourglass
+    2) Add numbers in hourglass
+    3) Compare and return max  */
+    
+    int max=Integer.MIN_VALUE;
+    for(int i=0;i<arr.size();i++){
+        for(int j=0;j<arr.size();j++){
+            if(i+2<arr.size() && j+2<arr.get(0).size()){
+                int sum=arr.get(i).get(j)+arr.get(i).get(j+1)+arr.get(i).get(j+2)+arr.get(i+1).get(j+1)+arr.get(i+2).get(j)+arr.get(i+2).get(j+1)+arr.get(i+2).get(j+2);
+                if(sum>max)
+                max=sum;
+            }
+        }
+    }
+return max;
+    }
