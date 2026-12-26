@@ -1,0 +1,16 @@
+public static void checkMagazine(List<String> magazine, List<String> note) {
+        
+    for(String words:note){  // all words in magazine 
+        
+        if(magazine.contains(words)){
+            magazine.remove(words);  // remove to avoid duplicate
+            }
+            
+        else {
+            System.out.println("No");  // else print no
+            return;    // exit if no 
+        } 
+        
+    }
+    System.out.println("Yes");   // if not No print yes 
+    }
