@@ -1,3 +1,4 @@
+// THIS CODE MAY TAKE TOO MUCH TIME OR MEMORY - RUNTIME ERROR 
 public static void whatFlavors(List<Integer> cost, int money) {
         
     for(int i=0;i<cost.size();i++){
@@ -9,3 +10,24 @@ public static void whatFlavors(List<Integer> cost, int money) {
         }
     }
     }
+
+// OPTIMISED VERSION
+public static void whatFlavors(List<Integer> cost, int money) {
+    
+    HashMap<Integer,Integer> map = new HashMap<>();
+    for(int i=0;i<cost.size();i++){
+        
+        int x=money-cost.get(i);  // X= what we need to fulfil i
+        
+        if(map.containsKey(x)){  // if what we need exists in map
+            System.out.println(((map.get(x))+1)+" "+(i+1));  
+            // if we find, print x and i  
+            return;
+        }
+        else{
+            map.put(cost.get(i),i); 
+            // if we don't find, put it into map and continue checking
+        }
+    }
+}
+
