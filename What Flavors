@@ -1,0 +1,11 @@
+public static void whatFlavors(List<Integer> cost, int money) {
+        
+    for(int i=0;i<cost.size();i++){
+        for(int j=i+1;j<cost.size();j++){
+            if(cost.get(i)+cost.get(j)==money){      
+                System.out.println((i+1)+" "+(j+1));
+                return;  // stop right after there is one solution
+            }            // else there will be many answers
+        }
+    }
+    }
