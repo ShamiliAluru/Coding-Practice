@@ -1,0 +1,14 @@
+public static int minimumAbsoluteDifference(List<Integer> arr) {
+    
+    Collections.sort(arr);  // sort array
+    int min = Integer.MAX_VALUE;   // default dec
+    
+    for(int i=0;i<arr.size()-1;i++){
+        int diff=Math.abs((arr.get(i)-arr.get(i+1)));  //difference & abs
+        
+        if(diff<min){    // if diff smaller update min
+            min=diff;
+        }
+    }
+return min;
+    }
