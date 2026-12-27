@@ -1,0 +1,22 @@
+public static int makeAnagram(String a, String b) {
+    
+    int count=0;
+    HashMap<Character,Integer> map = new HashMap<>();
+    
+    for(int i=0;i<a.length();i++){
+        char ch=a.charAt(i);
+        map.put(ch,map.getOrDefault(ch,0)+1);        
+        //getOrDefault = if ch exists count else 0
+        //put = put value in ch 
+    }
+    
+    for(int i=0;i<b.length();i++){
+        char ch=b.charAt(i);
+        map.put(ch,map.getOrDefault(ch,0)-1);
+    }
+    
+    for(int value : map.values()){
+        count+=Math.abs(value);
+    }
+    return count;
+    }
