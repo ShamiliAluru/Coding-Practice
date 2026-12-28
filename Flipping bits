@@ -1,0 +1,5 @@
+public static long flippingBits(long n) {
+    // 1 F = 32 1's
+    return (~n) & 0xFFFFFFFFL;
+    // L = long
+}
