@@ -1,0 +1,24 @@
+static int maxSubsetSum(int[] arr) {
+        
+        if(arr.length==0) return 0;
+        // empty array = 0
+        if(arr.length==1) return arr[0];
+        // only one ele =  that ele 
+        
+        int previousbest=arr[0];  // assign 1st ele
+        int best=Math.max(arr[0],arr[1]);  // max of 1 and 2 ele
+        
+        for(int i=2;i<arr.length;i++){  // 3rd ele
+        
+            int sum=arr[i]+Math.max(arr[0],previousbest);  
+            //3rd ele + 1st (non adj)
+            // if 1st value negatiive better to take just 3rd ele
+            
+            int newbest=Math.max(sum,best);
+            // compare best and sum take max
+            
+            previousbest=best;  // assign best and continue loop
+            best=newbest;    // new best declared in loop
+        }
+return best;
+    }
