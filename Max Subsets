@@ -10,7 +10,7 @@ static int maxSubsetSum(int[] arr) {
         
         for(int i=2;i<arr.length;i++){  // 3rd ele
         
-            int sum=arr[i]+Math.max(arr[0],previousbest);  
+            int sum=arr[i]+Math.max(0,previousbest);  
             //3rd ele + 1st (non adj)
             // if 1st value negatiive better to take just 3rd ele
             
