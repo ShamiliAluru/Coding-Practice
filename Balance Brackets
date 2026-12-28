@@ -1,0 +1,25 @@
+public static String isBalanced(String s) {
+    
+    Stack <Character> stack = new Stack<>();
+    
+    for(int i=0;i<s.length();i++){
+        
+        if(s.charAt(i)=='(' || s.charAt(i)=='{' || s.charAt(i)=='[')
+        stack.push(s.charAt(i));  // if open bracket
+        
+        else{
+            
+        if(stack.isEmpty())
+        return "NO";           // if no brackets
+        
+        if(s.charAt(i)==')' && stack.peek()=='(' || s.charAt(i)=='}' && stack.peek()=='{' || s.charAt(i)==']' && stack.peek()=='[')
+        stack.pop();          // if each opne bracket has closed bracket
+        
+        else
+        return "NO";
+                
+        }
+    }
+return stack.isEmpty() ? "YES" : "NO";
+// if empty match else mismatch so Unbalanced
+    }
