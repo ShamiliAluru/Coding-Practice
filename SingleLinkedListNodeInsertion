@@ -1,0 +1,17 @@
+SinglyLinkedListNode node = new SinglyLinkedListNode(data);
+
+if (position == 0) {    // if we have to insert at the beggining
+    node.next = llist;    // llist is the head (1st node position)
+    return node;    
+}
+
+SinglyLinkedListNode current = llist;  // create current to move positions
+
+for (int i = 0; i < position - 1; i++) {    // move to desired position
+    current = current.next;    //moving till p-1
+}
+
+node.next = current.next;  
+current.next = node;
+
+return llist;
