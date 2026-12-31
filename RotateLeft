@@ -1,0 +1,26 @@
+ public static List<Integer> rotLeft(List<Integer> a, int d) {
+    
+    for(int i=0;i<d;i++){
+        int first=a.remove(0);
+        a.add(first);
+    }
+return a;
+    }
+
+// Optimal Approach 
+
+public static List<Integer> rotLeft(List<Integer> a, int d) {
+    
+    List<Integer> list = new ArrayList<>();
+    int n=a.size();
+    if(n==0){
+        return list;  // Empty list 
+    }
+    d=d%n;
+    for(int i=0;i<n;i++){  // i+d = starts from i+dth and prints all ele
+        list.add(a.get((i + d) % n));  
+        // a.size = if exceeds size get back to beggining so %n 
+    }
+    return list;
+    }
+}
